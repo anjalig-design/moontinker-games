@@ -94,7 +94,7 @@ function hl(id){MOVES.forEach(m=>$("rc-"+m.id).classList.toggle("on",m.id===id))
 function tick(){
   if(!running||paused)return;
   if(Date.now()>=endAt){next();return}
-  draw(fastOn?"H":"S");if(fastOn)beep();fastOn=!fastOn;timer=setTimeout(tick,120+Math.floor(Math.random()*140));
+  draw(fastOn?"H":"S");if(fastOn)beep();fastOn=!fastOn;timer=setTimeout(tick,90+Math.floor(Math.random()*110));
 }
 function hold(){ // continue the current move until endAt
   clearTimeout(timer);
@@ -105,7 +105,7 @@ function next(){
   const pool=(last&&Math.random()<0.25)?MOVES:MOVES.filter(m=>m.id!==last);
   cur=pool[Math.floor(Math.random()*pool.length)];
   last=cur.id;n++;$("cnt").textContent="Moves: "+n;hl(cur.id);
-  endAt=Date.now()+2500+Math.floor(Math.random()*4500);
+  endAt=Date.now()+1800+Math.floor(Math.random()*2200);
   if(cur.id==="fast"){fastOn=true}else{draw(cur.pat);if(cur.pat!=="C")beep()}
   hold();
 }
